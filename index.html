@@ -1,13 +1,80 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + Vue</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Vue Component Demo</title>
+	</head>
+	<body>
+		<!-- <div id="app"></div> -->
+		<div class="header-wrapper">
+			<header-element
+				id="header-element"
+				mode="dark"
+				text="6"
+				test-obj="{name: 'Header'}"
+			/>
+		</div>
+		<div class="dialog-wrapper">
+			<dialog-element id="dialog" width="50vh">
+				<div slot="header" class="header">
+					<span>title</span>
+				</div>
+				<div slot="content">內容內容內容</div>
+				<button slot="footer" class="btn" type="button">
+					<span>確定</span>
+				</button>
+			</dialog-element>
+		</div>
+		<script type="module">
+			import { register } from "./src/main.js"
+			register()
+
+			const headerElement = document.getElementById("header-element")
+			headerElement.setDefaultObj({
+				name: "Header",
+			})
+			const openDialog = (e) => {
+				console.log(e.detail)
+				const dialog = document.getElementById("dialog")
+				dialog.classList.add("show")
+				document.body.style.overflow = "hidden" // 防止背景滾動
+			}
+			const closeDialog = (e) => {
+				dialog.classList.remove("show")
+			}
+			document.addEventListener("myCustomEvent", openDialog)
+			document.addEventListener("closeDialog", closeDialog)
+		</script>
+		<!-- <script type="module" src="/src/main.js"></script> -->
+	</body>
 </html>
+
+<style>
+	body {
+		position: relative;
+		background-color: black;
+	}
+	header-element::part(button) {
+		color: white;
+		background-color: darkolivegreen;
+	}
+	.header-wrapper {
+		position: fixed;
+		top: 0;
+		left: 0;
+	}
+	.dialog-wrapper {
+		position: relative;
+		top: 100px;
+		display: flex;
+		justify-content: center;
+	}
+	#dialog {
+		display: none;
+	}
+	#dialog.show {
+		display: block;
+	}
+</style>
